@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# IDP System - Intelligent Document Processing Demo
+
+A beautiful Next.js demo application showcasing an AI-powered Intelligent Document Processing system with rich graphics and interactive UX.
+
+## Features
+
+This demo implements three core workflows:
+
+### 1. Document Queue (Operator Flow)
+- **Drag & drop file upload** with real-time status updates
+- **Document list view** with animated status badges
+- **Status tracking**: Ingested → Processing → Classified → Action Required → Approved → Exported
+- Click documents to review extracted data
+
+### 2. Workbench Review Interface
+- **Split-screen layout**: Original document on left, extracted data on right
+- **Interactive field highlighting**: Click form fields to see their location in the document
+- **Live form editing** with smooth animations
+- **Confidence indicators** showing AI extraction accuracy
+- **Approve & Export** functionality with toast notifications
+
+### 3. Admin Template Manager
+- **Template list** with version control
+- **Visual training canvas** for defining extraction fields
+- **Field type selection**: Text, Number, Date, Currency
+- **Draw field boxes** on sample documents
+- **Save and manage templates** with live updates
+
+### 4. Analytics Dashboard
+- **Interactive charts**: Bar charts, line charts, and pie charts
+- **Key metrics**: Total documents, processing rate, accuracy, straight-through processing
+- **Document volume tracking** over time
+- **Processing efficiency breakdown**
+- **Export log** with destination tracking
+- **Filterable views** by document type and time period
+
+## Tech Stack
+
+- **Next.js 16** (App Router, no TypeScript)
+- **Tailwind CSS** for styling
+- **Framer Motion** for smooth animations and transitions
+- **Recharts** for beautiful data visualizations
+- **react-dropzone** for drag-and-drop file uploads
+- **Lucide React** for consistent iconography
+- **react-hot-toast** for elegant notifications
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+
+```bash
+npm install
+```
+
+2. **Run the development server:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Open your browser:**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Navigate to [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Navigation
 
-## Learn More
+The app includes three main sections accessible via the top navigation:
 
-To learn more about Next.js, take a look at the following resources:
+- **Document Queue** (/) - Upload and manage documents
+- **Template Manager** (/admin) - Configure extraction templates
+- **Analytics** (/analytics) - View system performance and insights
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo Data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All data is hardcoded for demonstration purposes:
+- Pre-populated document queue with various statuses
+- Sample invoices, claim forms, and other document types
+- Mock extracted data for the review interface
+- Simulated analytics data with charts
 
-## Deploy on Vercel
+## Interactive Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Passive animations** on page load and interactions
+- **Hover effects** on all interactive elements
+- **Status transitions** simulated with timeouts
+- **Real-time toast notifications** for user actions
+- **Smooth page transitions** between views
+- **Responsive design** for all screen sizes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+idp-demo/
+├── app/
+│   ├── page.js                 # Document Queue (Flow 1)
+│   ├── review/[id]/page.js     # Workbench Review (Flow 1)
+│   ├── admin/page.js           # Template Manager (Flow 2)
+│   ├── analytics/page.js       # Analytics Dashboard (Flow 3)
+│   └── layout.js               # Root layout with navigation
+├── components/
+│   └── Navigation.js           # Main navigation bar
+└── public/                     # Static assets
+```
+
+## Key UX Highlights
+
+- **Status visualization** with color-coded badges and icons
+- **Split-screen review** with synchronized highlighting
+- **Drag-and-drop uploads** with visual feedback
+- **Rich data visualization** with interactive charts
+- **Smooth animations** throughout the interface
+- **Responsive design** that works on all devices
+
+## License
+
+This is a demo application for showcasing UX design patterns.
